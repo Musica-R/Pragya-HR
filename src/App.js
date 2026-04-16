@@ -1,25 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect, useRef } from 'react';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import About from './pages/About';
+import Services from './pages/Services';
+import Contact from './pages/Contact';
+import './styles/global.css';
+import MobileArrow from './components/MobileArrow';
 
-function App() {
+const PAGES = { home: Home, about: About, services: Services, contact: Contact };
+
+export default function App() {
+  const [page, setPage] = useState('home');
+  const [transitioning, setTr] = useState(false);
+  const cursorRef = useRef(null);
+  const cursorRingRef = useRef(null);
+
+  // Custom cursor
+  useEffect(() => {
+    const move = e => {
+      if (cursorRef.current) { cursorRef.current.style.left = e.clientX + 'px'; cursorRef.current.style.top = e.clientY + 'px'; }
+      if (cursorRingRef.current) { setTimeout(() => { cursorRingRef.current.style.left = e.clientX + 'px'; cursorRingRef.current.style.top = e.clientY + 'px'; }, 80); }
+    };
+    window.addEventListener('mousemove', move);
+    return () => window.removeEventListener('mousemove', move);
+  }, []);
+
+  const navigate = (target) => {
+    if (target === page) return;
+    setTr(true);
+    setTimeout(() => {
+      setPage(target);
+      window.scrollTo(0, 0);
+      setTimeout(() => setTr(false), 50);
+    }, 400);
+  };
+
+  const PageComponent = PAGES[page] || Home;
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <div className="cursor" ref={cursorRef} />
+      <div className="cursor-ring" ref={cursorRingRef} />
+      {/* <div className="page-transition" style={{ transform: transitioning ? 'scaleX(1)' : 'scaleX(0)', transformOrigin: transitioning ? 'left' : 'right' }} />       */}
+      <Navbar currentPage={page} onNavigate={navigate} />
+      <main><PageComponent onNavigate={navigate} /></main>
+      <Footer onNavigate={navigate} />
+      <MobileArrow />
+    </>
   );
 }
-
-export default App;

@@ -1,0 +1,280 @@
+/* =============================================
+   MissionVision.css
+   ============================================= */
+
+.mv-section {
+  padding: 5rem 1.5rem;
+  background: black;
+}
+
+.mv-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ---- LEFT: Image Collage ---- */
+.mv-collage {
+  position: relative;
+  height: 460px;
+}
+
+.mv-accent-bar {
+  position: absolute;
+  left: -12px;
+  top: 8%;
+  width: 7px;
+  height: 52%;
+  background: #C9A84C;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.mv-img {
+  position: absolute;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv-img svg {
+  width: 60%;
+  height: 60%;
+}
+
+.mv-img-main {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  right: 0;
+}
+
+.mv-img-bot-l {
+  width: 46%;
+  height: 40%;
+  bottom: 0;
+  left: -60px;
+  z-index: 4;
+  bottom:-20px;
+}
+
+.mv-img-bot-r {
+  width: 30%;
+  height: 36%;
+  bottom: 10%;
+  right: 4%;
+  background: #8a7d6a;
+}
+
+.mv-badge {
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  background: #fbfbfb;
+  color: #ffffff;
+  padding: 1rem 1.4rem;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+  letter-spacing: 0.01em;
+}
+
+/* ---- RIGHT: Content ---- */
+.mv-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mv-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: #C9A84C;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.mv-tag::before {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background: #C9A84C;
+  flex-shrink: 0;
+}
+
+.mv-heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.mv-heading em {
+  font-style: italic;
+  color: #fcfcfc;
+}
+
+.mv-subtext {
+  font-size: 14px;
+  color: #898989;
+  line-height: 1.8;
+  margin: 0 0 2rem;
+}
+
+/* ---- Tabs ---- */
+.mv-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1.5px solid #e5e7eb;
+  margin-bottom: 2rem;
+}
+
+.mv-tab {
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  padding: 0.6rem 1.4rem 0.6rem 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.mv-tab:first-child {
+  padding-left: 0;
+}
+
+.mv-tab:hover {
+  color: #fff6d0;
+}
+
+.mv-tab.active {
+  color: #fff6d0;
+  border-bottom-color: #C9A84C;
+}
+
+/* ---- Skill Bars ---- */
+.mv-tab-panel {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mv-skill-item {
+  margin-bottom: 1.6rem;
+}
+
+.mv-skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mv-skill-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mv-skill-pct {
+  font-size: 11px;
+  font-weight: 700;
+  background: #1a2233;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  min-width: 36px;
+  text-align: center;
+}
+
+.mv-skill-bar-bg {
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mv-skill-bar-fill {
+  height: 4px;
+  background: #C9A84C;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Mission / Vision prose panels ---- */
+.mv-prose {
+  padding: 0.5rem 0;
+}
+
+.mv-card-icon {
+  font-size: 2rem;
+  color: #C9A84C;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.mv-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fefeff;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.mv-prose p {
+  font-size: 14px;
+  color: #b4b4b4;
+  line-height: 1.85;
+  margin: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .mv-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .mv-collage {
+    height: 280px;
+  }
+
+  .mv-heading {
+    font-size: 1.7rem;
+  }
+
+  .mv-tab {
+    font-size: 11px;
+    padding-right: 1rem;
+  }
+}

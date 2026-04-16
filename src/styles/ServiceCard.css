@@ -1,0 +1,103 @@
+/* ===== SERVICE CARD ===== */
+.service-card {
+    background: var(--black-mid);
+    border: 1px solid transparent;
+    padding: 20px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+    cursor: default;
+    border-radius: 20px;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.5s;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    border-color: var(--glass-border);
+    transform: translateY(-4px);
+}
+
+.service-card__num {
+    font-family: var(--font-display);
+    font-size: 60px;
+    font-weight: 700;
+    color: rgba(201, 168, 76, 0.1);
+    line-height: 1;
+    margin-bottom: -10px;
+}
+
+.service-card__icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.service-card__name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--gold-pale);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.service-card__desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+}
+
+.service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    padding: 0;
+    transition: gap 0.3s;
+}
+
+.service-card__link:hover {
+    gap: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .service-card {
+        padding: 36px 28px;
+    }
+
+    .service-card__num {
+        font-size: 48px;
+    }
+
+    .service-card__name {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .service-card {
+        padding: 28px 20px;
+    }
+}

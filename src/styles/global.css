@@ -1,0 +1,340 @@
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #ebcc71;
+  --black: #0A0A0A;
+  --black-mid: #141414;
+  --black-soft: #fdfcfc;
+  --text-color: rgb(215, 215, 215);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(201, 168, 76, 0.2);
+  --text-light: #F0E8D5;
+  --text-muted: #9A8C6E;
+  --font-display: 'Poppins', sans-serif;
+  --font-body:'Open Sans', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== RESET ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+}
+
+/* ===== GRAIN OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.4;
+}
+
+/* ===== PAGE TRANSITION ===== */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--gold);
+  z-index: 9000;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+/* ===== CUSTOM CURSOR (desktop only) ===== */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: left 0.08s ease, top 0.08s ease, width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+}
+
+/* ===== BUTTONS ===== */
+.btn-gold {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 15px 38px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: background 0.3s, transform 0.3s;
+  display: inline-block;
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(240, 232, 213, 0.4);
+  padding: 15px 38px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: border-color 0.3s, color 0.3s;
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ===== SECTION SHARED ===== */
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-heading em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.section-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 30px;
+}
+
+/* ===== CTA BAND ===== */
+.cta-band {
+  background: linear-gradient(135deg, #f5f5f5 0%, #f4f3f2 50%, #ffffff 100%);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 80px 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.cta-text {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 48px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: black;
+}
+
+.cta-text em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.fade-up:nth-child(3) {
+  transition-delay: 0.30s;
+}
+
+.fade-up:nth-child(4) {
+  transition-delay: 0.45s;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes goldPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(201, 168, 76, 0.3);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ===== PAGE HERO (shared for About/Services/Contact) ===== */
+.page-hero {
+  height: 50vh;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 100px;
+  margin-top: 80px;
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.28);
+}
+
+.page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.page-hero-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ===== RESPONSIVE — MOBILE FIRST ===== */
+
+/* Tablet: 768px */
+@media (max-width: 768px) {
+  .cta-band {
+    padding: 60px 24px;
+    flex-direction: column;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .page-hero {
+    padding: 0 24px;
+    min-height: 260px;
+    height: 42vh;
+    margin-top: 64px;
+  }
+}
+
+/* Mobile: 480px */
+@media (max-width: 480px) {
+  .cta-band {
+    padding: 48px 20px;
+  }
+
+  .btn-gold,
+  .btn-outline {
+    padding: 13px 28px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}

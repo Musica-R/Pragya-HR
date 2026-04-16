@@ -1,0 +1,20 @@
+/* ===== SECTION TITLE ===== */
+.section-title-block {
+    margin-bottom: 50px;
+}
+
+.section-title-block--center {
+    text-align: center;
+}
+
+.section-title-block--center .section-line {
+    margin: 0 auto 30px;
+}
+
+.section-title-block .section-tag {
+    margin-bottom: 14px;
+}
+
+.section-title-block .section-heading {
+    margin-bottom: 20px;
+}

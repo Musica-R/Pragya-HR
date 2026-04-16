@@ -1,0 +1,145 @@
+/* ===== SERVICES GRID SECTION ===== */
+.services-grid-section {
+    background: var(--black-soft);
+    padding: 100px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 50px;
+    gap: 50px;
+}
+
+/* ===== FOR SEEKERS / EMPLOYERS ===== */
+.fe-panels {
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+}
+
+.fe-panel {
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.fe-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.15);
+    transition: filter 0.5s;
+}
+
+.fe-panel:hover::before {
+    filter: brightness(0.22);
+}
+
+.fe-panel--seeker::before {
+    background-image: url('https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800&q=80');
+}
+
+.fe-panel--employer::before {
+    background-image: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&q=80');
+}
+
+.fe-panel__content {
+    position: relative;
+    z-index: 2;
+}
+
+.fe-panel__content p {
+    color: rgba(240, 232, 213, 0.7);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.fe-panel__list {
+    list-style: none;
+    margin: 20px 0 30px;
+}
+
+.fe-panel__list li {
+    font-size: 13px;
+    color: rgba(240, 232, 213, 0.7);
+    line-height: 1.8;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fe-panel__list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 8px;
+    flex-shrink: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .services-grid-section {
+        padding: 80px 60px;
+    }
+
+    .fe-panel {
+        padding: 70px 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .services-grid-section {
+        padding: 70px 40px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fe-panel {
+        padding: 60px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid-section {
+        padding: 60px 24px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .fe-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .fe-panel {
+        padding: 60px 24px;
+    }
+
+    .fe-panel::before {
+        filter: brightness(0.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .services-grid-section {
+        padding: 48px 20px;
+    }
+
+    .fe-panel {
+        padding: 48px 20px;
+    }
+
+    .fe-panel__list li {
+        font-size: 12px;
+    }
+}

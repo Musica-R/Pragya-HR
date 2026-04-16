@@ -1,0 +1,511 @@
+/* ===== STATS BAR ===== */
+.stats-bar {
+    background: var(--black-mid);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 36px 100px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stats-bar__item {
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid var(--glass-border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.stats-bar__item:last-child {
+    border-right: none;
+}
+
+.stats-bar__item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stats-bar__num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.stats-bar__label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* ===== HOME INTRO ===== */
+.home-intro {
+    background: var(--black-soft);
+    color: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px;
+}
+
+.home-intro__text p {
+    /* color: rgba(240, 232, 213, 0.7); */
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.home-intro__img {
+    position: relative;
+}
+
+.home-intro__img img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    position: relative;
+    z-index: 1;
+}
+
+.home-intro__img::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: 20px;
+    bottom: 20px;
+    border: 1px solid var(--glass-border);
+    z-index: 0;
+}
+
+.home-intro__gold-tag {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    z-index: 2;
+    background: var(--gold);
+    color: var(--black);
+    padding: 20px 28px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    font-family: var(--font-body);
+}
+
+/* ===== INDUSTRIES ===== */
+.industries {
+    background: var(--black);
+    padding: 100px;
+}
+
+.industry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 50px;
+}
+
+.industry-card {
+    position: relative;
+    overflow: hidden;
+    height: 320px;
+    cursor: default;
+}
+
+.industry-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.4);
+    transition: transform 0.6s, filter 0.6s;
+}
+
+.industry-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.25);
+}
+
+.industry-card__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+}
+
+.industry-card__icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    transform: translateY(10px);
+    transition: transform 0.4s;
+}
+
+.industry-card:hover .industry-card__icon {
+    transform: translateY(0);
+}
+
+.industry-card__name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold-pale);
+}
+
+.industry-card__desc {
+    font-size: 11px;
+    color: rgba(240, 232, 213, 0.6);
+    margin-top: 6px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s;
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+}
+
+.industry-card:hover .industry-card__desc {
+    max-height: 80px;
+}
+
+/* ===== WHY CHOOSE US ===== */
+.why-section {
+    background: var(--black-mid);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px;
+}
+
+.why-section__img {
+    position: relative;
+    height: 500px;
+}
+
+.why-section__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.why-section__img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+    opacity: 0.15;
+}
+
+.why-section__body p {
+    color: rgba(240, 232, 213, 0.7);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 0;
+}
+
+.why-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.why-feat {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.why-feat:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.why-feat__icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.why-feat__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-pale);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.why-feat__text {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ===== COUNTRIES ===== */
+.countries-section {
+    background: var(--black);
+    text-align: center;
+    padding: 100px;
+}
+
+.countries-belt {
+    display: flex;
+    margin-top: 50px;
+    overflow: hidden;
+}
+
+.country-card {
+    flex: 1;
+    position: relative;
+    height: 250px;
+    cursor: default;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.country-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35) saturate(0.7);
+    transition: filter 0.5s, transform 0.5s;
+}
+
+.country-card:hover img {
+    filter: brightness(0.5) saturate(1);
+    transform: scale(1.06);
+}
+
+.country-card__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.country-card__flag {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.country-card__name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-pale);
+    letter-spacing: 2px;
+}
+
+.country-card__sub {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .home-intro {
+        padding: 80px 60px;
+        gap: 60px;
+    }
+
+    .industries {
+        padding: 80px 60px;
+    }
+
+    .why-section {
+        padding: 80px 60px;
+    }
+
+    .countries-section {
+        padding: 80px 60px;
+    }
+
+    .stats-bar {
+        padding: 30px 60px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .home-intro {
+        grid-template-columns: 1fr;
+        padding: 70px 40px;
+        gap: 50px;
+    }
+
+    .home-intro__img::before {
+        display: none;
+    }
+
+    .home-intro__gold-tag {
+        bottom: -20px;
+        right: 0;
+    }
+
+    .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-section {
+        grid-template-columns: 1fr;
+        padding: 70px 40px;
+        gap: 40px;
+    }
+
+    .why-section__img {
+        height: 360px;
+    }
+
+    .countries-section {
+        padding: 70px 40px;
+    }
+
+    .stats-bar {
+        padding: 28px 40px;
+    }
+
+    .stats-bar__num {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px;
+        gap: 0;
+    }
+
+    .stats-bar__item {
+        padding: 16px 12px;
+    }
+
+    .stats-bar__item:nth-child(2) {
+        border-right: none;
+    }
+
+    .stats-bar__item:nth-child(3) {
+        border-right: 1px solid var(--glass-border);
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .stats-bar__item:nth-child(4) {
+        border-right: none;
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .stats-bar__num {
+        font-size: 34px;
+    }
+
+    .home-intro {
+        padding: 60px 24px;
+    }
+
+    .home-intro__img img {
+        height: 300px;
+    }
+
+    .home-intro__gold-tag {
+        position: static;
+        margin-top: 16px;
+        display: inline-block;
+    }
+
+    .industries {
+        padding: 60px 24px;
+    }
+
+    .industry-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+    }
+
+    .industry-card {
+        height: 240px;
+    }
+
+    .why-section {
+        padding: 60px 24px;
+    }
+
+    .why-features {
+        grid-template-columns: 1fr;
+    }
+
+    .why-section__img {
+        height: 280px;
+    }
+
+    .countries-section {
+        padding: 60px 24px;
+    }
+
+    .countries-belt {
+        flex-wrap: wrap;
+    }
+
+    .country-card {
+        flex: 1 1 calc(50% - 1px);
+        min-width: calc(50% - 1px);
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-bar {
+        grid-template-columns: 1fr 1fr;
+        padding: 20px 16px;
+    }
+
+    .stats-bar__num {
+        font-size: 30px;
+    }
+
+    .stats-bar__label {
+        font-size: 9px;
+    }
+
+    .home-intro {
+        padding: 48px 20px;
+    }
+
+    .industries {
+        padding: 48px 20px;
+    }
+
+    .industry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .industry-card {
+        height: 220px;
+    }
+
+    .why-section {
+        padding: 48px 20px;
+    }
+
+    .countries-section {
+        padding: 48px 20px;
+    }
+
+    .country-card {
+        flex: 1 1 100%;
+        height: 160px;
+    }
+}
