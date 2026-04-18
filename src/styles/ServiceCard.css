@@ -8,6 +8,7 @@
     transition: border-color 0.4s, transform 0.4s;
     cursor: default;
     border-radius: 20px;
+    width: 400px;
 }
 
 .service-card::before {
