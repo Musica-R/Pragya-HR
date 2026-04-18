@@ -1,12 +1,6 @@
 import React, { useEffect } from 'react';
 import SectionTitle from '../components/SectionTitle';
 import '../styles/About.css';
-import {
-  FaBullseye,
-  FaEye,
-  FaGem,
-  FaHandshake
-} from "react-icons/fa";
 import MissionVision from '../components/MissionVision';
 
 
@@ -24,10 +18,10 @@ function useReveal() {
   }, []);
 }
 
-const MV_CARDS = [
-  { icon:  <FaBullseye />, title: 'Our Mission', text: 'To empower individuals with global career opportunities while helping organizations build strong, diverse teams. We are committed to delivering excellence in every placement, every visa, every career counseling session.' },
-  { icon: <FaEye />, title: 'Our Vision',  text: 'To become a leading global HR consultancy known for integrity, efficiency, and success. We envision a world where geography is no barrier to professional excellence and opportunity.' },
-];
+// const MV_CARDS = [
+//   { icon:  <FaBullseye />, title: 'Our Mission', text: 'To empower individuals with global career opportunities while helping organizations build strong, diverse teams. We are committed to delivering excellence in every placement, every visa, every career counseling session.' },
+//   { icon: <FaEye />, title: 'Our Vision',  text: 'To become a leading global HR consultancy known for integrity, efficiency, and success. We envision a world where geography is no barrier to professional excellence and opportunity.' },
+// ];
 
 const TEAM = [
   { img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80', name: 'Rajiv Sharma', role: 'Founder & Managing Director'   },

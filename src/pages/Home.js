@@ -1,9 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
-import ServiceCard from '../components/ServiceCard';
 import '../styles/Home.css';
-
 import { RiGlobalLine } from 'react-icons/ri';
 import { TbTargetArrow } from 'react-icons/tb';
 import { PiHospitalFill } from 'react-icons/pi';

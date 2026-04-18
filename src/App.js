@@ -15,7 +15,9 @@ export default function App() {
   const [transitioning, setTr] = useState(false);
   const cursorRef = useRef(null);
   const cursorRingRef = useRef(null);
-
+  
+  console.log(transitioning);
+  
   // Custom cursor
   useEffect(() => {
     const move = e => {
